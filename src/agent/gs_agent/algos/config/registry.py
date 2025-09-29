@@ -78,3 +78,24 @@ BC_DEFAULT = BCArgs(
     optimizer_type=OptimizerType.ADAM,
     weight_decay=0.0,
 )
+
+
+# goal reaching PPO config
+PPO_WALKING_MLP = PPOArgs(
+    policy_backbone=DEFAULT_MLP,
+    critic_backbone=DEFAULT_MLP,
+    lr=1e-3,
+    value_lr=None,
+    gamma=0.99,
+    gae_lambda=0.95,
+    clip_ratio=0.2,
+    value_loss_coef=1.0,
+    entropy_coef=0.003,
+    max_grad_norm=1.0,
+    target_kl=0.01,
+    num_epochs=5,
+    num_mini_batches=4,
+    rollout_length=24,
+    optimizer_type=OptimizerType.ADAM,
+    weight_decay=0.0,
+)
